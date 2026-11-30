@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hamsteria Race</title>
+<style>
+	:root {
+		--bg: #14161a; --panel: #1e2127; --line: #2c3038; --text: #e8eaed; --muted: #9aa0a6;
+		--accent: #ffb020; --good: #4cd07d; --bad: #ff5c5c; --info: #6ab0ff;
+	}
+	* { box-sizing: border-box; }
+	body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.4 system-ui, "Segoe UI", sans-serif; }
+	main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 40px; }
+	h1 { font-size: 20px; margin: 0 0 16px; display: flex; align-items: center; gap: 10px; }
+	.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--bad); display: inline-block; }
+	.dot.on { background: var(--good); }
+	.top { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: stretch; }
+	.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+	.phase { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+	.clock { font: 700 56px/1.1 ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; margin-top: 4px; }
+	.sub { color: var(--muted); margin-top: 4px; font-variant-numeric: tabular-nums; }
+	.controls { display: flex; flex-direction: column; gap: 10px; min-width: 260px; }
+	label { color: var(--muted); font-size: 13px; }
+	input { width: 90px; padding: 6px 8px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 6px; font-size: 15px; }
+	button { padding: 10px 14px; border-radius: 8px; border: 0; font-weight: 600; font-size: 15px; cursor: pointer; }
+	button:disabled { opacity: .4; cursor: default; }
+	.go { background: var(--good); color: #0b2415; }
+	.reset { background: var(--line); color: var(--text); }
+	.check { display: flex; gap: 8px; align-items: flex-start; color: var(--text); cursor: pointer; max-width: 280px; }
+	.check input { width: auto; margin-top: 3px; accent-color: var(--accent); }
+	.row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+	.pause { background: var(--info); color: #0b1a2b; }
+	.pause.resume { background: var(--good); color: #0b2415; }
+	.stop { background: var(--bad); color: #2b0b0b; }
+	.clock.paused { color: var(--info); }
+	.clock.over { color: var(--bad); }
+	.csv { background: transparent; color: var(--info); padding: 4px 0; text-align: left; }
+	.msg { color: var(--bad); font-size: 13px; min-height: 1em; }
+	table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+	th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+	th { color: var(--muted); font-weight: 500; font-size: 13px; }
+	td.num { font-variant-numeric: tabular-nums; font-family: ui-monospace, Consolas, monospace; }
+	.rank { font-weight: 700; width: 40px; }
+	.badge { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: var(--line); white-space: nowrap; }
+	.b-ready { background: #1f3b5c; color: var(--info); }
+	.b-racing { background: #1d4030; color: var(--good); }
+	.b-finished { background: #4a3a10; color: var(--accent); }
+	.b-timeout, .b-stopped, .b-offline, .b-dsq { background: #4a1d1d; color: var(--bad); }
+	.alert { font-size: 12px; margin-top: 4px; }
+	.alert.bad { color: var(--bad); font-weight: 600; }
+	.alert.warn { color: var(--accent); }
+	.alert.info { color: var(--muted); }
+	tr.dsq td { opacity: .75; }
+	li.late { color: var(--accent); }
+	.finish { color: var(--accent); font-weight: 700; }
+	details summary { cursor: pointer; color: var(--info); }
+	details ol { margin: 6px 0 0; padding-left: 20px; color: var(--muted); }
+	details li span { color: var(--text); font-family: ui-monospace, Consolas, monospace; }
+	.empty { color: var(--muted); text-align: center; padding: 30px; }
+	@media (max-width: 700px) {
+		.top { grid-template-columns: 1fr; }
+		.clock { font-size: 40px; }
+		.hide-sm { display: none; }
+		th, td { padding: 8px 6px; }
+	}
+</style>
+</head>
+<body>
+<main>
+	<h1><span id="conn" class="dot"></span> Hamsteria Race — administration</h1>
+
+	<div class="top">
+		<div class="card">
+			<div class="phase" id="phase">…</div>
+			<div class="clock" id="clock">00:00.000</div>
+			<div class="sub" id="sub"></div>
+		</div>
+		<div class="card controls">
+			<div><label for="minutes">Temps limite (minutes, 0 = aucun)</label><br>
+				<input id="minutes" type="number" min="0" step="1" value="45"></div>
+			<label class="check"><input id="autoend" type="checkbox" checked> Terminer la course quand tous les participants sont arrivés</label>
+			<button class="go" id="start">Lancer le départ</button>
+			<div class="row">
+				<button class="pause" id="pause">PAUSE</button>
+				<button class="stop" id="stop">STOP</button>
+			</div>
+			<button class="reset" id="reset">Nouvelle course (reset timer)</button>
+			<button class="csv" id="csv">Exporter le classement (CSV)</button>
+			<div class="msg" id="msg"></div>
+		</div>
+	</div>
+
+	<table>
+		<thead><tr>
+			<th>#</th><th>Joueur</th><th>Statut</th><th>Arrivée</th>
+			<th>CP</th><th class="hide-sm">Dernier checkpoint</th><th>Temps de passage</th>
+		</tr></thead>
+		<tbody id="rows"><tr><td colspan="7" class="empty">Aucun joueur connecté</td></tr></tbody>
+	</table>
+</main>
+
+<script>
+const key = new URLSearchParams(location.search).get("key");
+const withKey = (p) => key ? `${p}${p.includes("?") ? "&" : "?"}key=${encodeURIComponent(key)}` : p;
+const $ = (id) => document.getElementById(id);
+const STATUS = { menu: "Menu", ready: "Prêt", racing: "En course", finished: "Arrivé", timeout: "Temps écoulé", stopped: "Arrêté", dsq: "Disqualifié", offline: "Déconnecté" };
+
+let state = null, offset = 0;
+
+function fmt(ms, withMs = true) {
+	ms = Math.max(0, Math.floor(ms));
+	const h = Math.floor(ms / 3600000), m = Math.floor(ms / 60000) % 60, s = Math.floor(ms / 1000) % 60;
+	let t = (h ? h + ":" : "") + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+	return withMs ? t + "." + String(ms % 1000).padStart(3, "0") : t;
+}
+const pretty = (cp) => cp.replace(/Checkpoint$/, "").replace(/([a-z])([A-Z])/g, "$1 $2");
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function connect() {
+	const es = new EventSource(withKey("/events"));
+	es.onopen = () => $("conn").classList.add("on");
+	es.onerror = () => $("conn").classList.remove("on");
+	es.onmessage = (e) => {
+		state = JSON.parse(e.data);
+		offset = state.server_now - performance.now();
+		$("autoend").checked = state.auto_end;
+		renderTable();
+	};
+}
+
+// Même calcul que le serveur : temps figé en pause / à la fin, sinon depuis le départ (pauses exclues).
+function elapsed(now) {
+	if (state.phase === "lobby") return 0;
+	if (state.phase === "paused" || state.phase === "finished") return state.frozen_elapsed;
+	return now < state.release_at ? state.release_at - state.start_at : now - state.start_at;
+}
+
+function tick() {
+	requestAnimationFrame(tick);
+	if (!state) return;
+	const now = performance.now() + offset;
+	const limit = state.duration_ms;
+	const clock = limit ? Math.min(elapsed(now), limit) : elapsed(now);
+	const done = state.players.filter((p) => p.finish_ms >= 0).length;
+	const remaining = limit ? `Reste ${fmt(Math.ceil(Math.max(limit - clock, 0) / 1000) * 1000, false)} · ` : "";
+	let phase = `Course #${state.race} — `, sub = "";
+
+	if (state.phase === "lobby") {
+		phase += "en attente du départ";
+		sub = `${state.players.filter((p) => p.status === "ready").length} / ${state.players.length} joueur(s) prêt(s)`;
+	} else if (state.phase === "paused") {
+		phase += "EN PAUSE";
+		sub = remaining + `${done} arrivé(s)`;
+	} else if (state.phase === "finished") {
+		phase += { stop: "arrêtée (STOP)", all_finished: "terminée, tous arrivés" }[state.end_reason] || "temps écoulé";
+		sub = `${done} arrivé(s) · « Nouvelle course » pour remettre le chrono à zéro`;
+	} else if (now < state.release_at) {
+		const n = Math.ceil((state.release_at - now) / 1000);
+		phase += state.start_at === state.release_at ? "départ imminent" : "reprise imminente";
+		sub = n <= 5 ? `Compte à rebours : ${n}` : "Préparez-vous…";
+	} else {
+		phase += "en cours";
+		sub = remaining + `${done} arrivé(s)`;
+	}
+
+	$("phase").textContent = phase;
+	$("clock").textContent = fmt(clock);
+	$("clock").className = "clock" + (state.phase === "paused" ? " paused" : state.phase === "finished" ? " over" : "");
+	$("sub").textContent = sub;
+
+	const active = state.phase === "running" || state.phase === "paused";
+	$("start").disabled = state.phase !== "lobby";
+	$("pause").disabled = !active;
+	$("pause").textContent = state.phase === "paused" ? "REPRENDRE" : "PAUSE";
+	$("pause").classList.toggle("resume", state.phase === "paused");
+	$("stop").disabled = !active;
+	$("reset").disabled = active;
+}
+
+const cpName = (s) => s.idx ? `CP ${s.idx} ${s.label}` : pretty(s.cp);
+const cpList = (cps) => cps.map((c) => `CP ${c.idx} ${c.label}`).join(", ");
+
+function renderTable() {
+	const total = state.course_length || 0;
+	let rank = 0;
+	const rows = state.players.map((p) => {
+		const last = p.splits[p.splits.length - 1];
+		// CP franchis alors que des CP précédents manquaient (historique, même régularisé ensuite).
+		const issueCps = new Set((p.order_issues || []).map((o) => o.cp.idx));
+		const splits = p.splits.length
+			? `<details><summary>${p.splits.length} passage(s)</summary><ol>${p.splits.map((s) =>
+				`<li class="${issueCps.has(s.idx) ? "late" : ""}">${esc(cpName(s))} — <span>${fmt(s.ms)}</span>${issueCps.has(s.idx) ? " ⚠" : ""}</li>`).join("")}</ol></details>`
+			: "—";
+		const alerts = [];
+		if (p.dsq) alerts.push(`<div class="alert bad">Disqualifié : ${p.missing.length} CP manquant(s) — ${esc(cpList(p.missing))}</div>`);
+		else if (p.skipped && p.skipped.length) alerts.push(`<div class="alert warn">⚠ CP sauté(s) : ${esc(cpList(p.skipped))}</div>`);
+		else if (p.order_issues && p.order_issues.length) alerts.push(`<div class="alert info">Ordre non respecté, régularisé (${p.order_issues.length}×)</div>`);
+		return `<tr class="${p.dsq ? "dsq" : ""}">
+			<td class="rank">${p.dsq ? "DSQ" : ++rank}</td>
+			<td>${esc(p.name)}<div class="sub" style="font-size:12px">${esc(p.address || "")}</div>${alerts.join("")}</td>
+			<td><span class="badge b-${p.status}">${STATUS[p.status] || esc(p.status)}</span></td>
+			<td class="num ${p.finish_ms >= 0 && !p.dsq ? "finish" : ""}">${p.finish_ms >= 0 ? (p.dsq ? `<s>${fmt(p.finish_ms)}</s>` : fmt(p.finish_ms)) : "—"}</td>
+			<td class="num">${p.splits.length}${total ? "/" + total : ""}</td>
+			<td class="hide-sm">${last ? `${esc(cpName(last))}<div class="sub num">${fmt(last.ms)}</div>` : "—"}</td>
+			<td>${splits}</td>
+		</tr>`;
+	});
+	$("rows").innerHTML = rows.length ? rows.join("") : `<tr><td colspan="7" class="empty">Aucun joueur connecté</td></tr>`;
+}
+
+async function post(path) {
+	$("msg").textContent = "";
+	const res = await fetch(withKey(path), { method: "POST" });
+	if (!res.ok) $("msg").textContent = await res.text();
+}
+
+$("start").onclick = () => post(`/api/start?minutes=${encodeURIComponent($("minutes").value || 0)}`);
+$("autoend").onchange = (e) => post(`/api/autoend?on=${e.target.checked ? 1 : 0}`);
+$("pause").onclick = () => post(state && state.phase === "paused" ? "/api/resume" : "/api/pause");
+$("stop").onclick = () => {
+	if (confirm("Arrêter la course ? Les temps sont figés et le classement est sauvegardé.")) post("/api/stop");
+};
+$("reset").onclick = () => {
+	if (confirm("Nouvelle course ? Le chrono repart à zéro et les joueurs qui ont roulé sont renvoyés au menu principal.")) post("/api/reset");
+};
+$("csv").onclick = () => {
+	if (!state) return;
+	const lines = [["Rang", "Joueur", "Arrivée", "Checkpoints", "Dernier checkpoint", "Temps dernier CP", "Remarques", "Passages"].join(";")];
+	let rank = 0;
+	state.players.forEach((p) => {
+		const last = p.splits[p.splits.length - 1];
+		const remarks = p.dsq ? `Disqualifié : CP manquants ${cpList(p.missing)}`
+			: (p.order_issues && p.order_issues.length ? `Ordre non respecté (${p.order_issues.length}×)` : "");
+		lines.push([p.dsq ? "DSQ" : ++rank, p.name, p.finish_ms >= 0 ? fmt(p.finish_ms) : "", p.splits.length,
+			last ? cpName(last) : "", last ? fmt(last.ms) : "", remarks,
+			p.splits.map((s) => `${cpName(s)}=${fmt(s.ms)}`).join(" | ")].join(";"));
+	});
+	const blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+	const a = document.createElement("a");
+	a.href = URL.createObjectURL(blob);
+	a.download = `hamsteria-course-${state.race}.csv`;
+	a.click();
+};
+
+connect();
+tick();
+</script>
+</body>
+</html>

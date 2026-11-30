@@ -1,0 +1,7 @@
+# Exe construit par launcher/build_exe.ps1 : publié dans les Releases GitHub
+*.exe
+# Résultats des courses (pseudos et adresses IP des joueurs)
+server/results.json
+# Fichiers temporaires
+launcher/_shots_tmp.ps1
+*.tmp

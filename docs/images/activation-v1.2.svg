@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="330" viewBox="0 0 860 330" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a6a55"/>
+    </marker>
+  </defs>
+  <rect width="860" height="330" rx="16" fill="#fff8f0"/>
+
+  <!-- Ligne 1 : via le lanceur -->
+  <text x="28" y="44" font-size="16" font-weight="700" fill="#4a3426">Lancé par Hamsteria Lanppart3.exe → jeu moddé</text>
+
+  <rect x="28" y="62" width="180" height="84" rx="10" fill="#fff" stroke="#e5c3ad"/>
+  <text x="44" y="88" font-size="14" font-weight="700" fill="#4a3426">1. Le lanceur</text>
+  <text x="44" y="108" font-size="12.5" fill="#6b5446">copie override.lanppart.cfg</text>
+  <text x="44" y="126" font-size="12.5" fill="#6b5446">→ override.cfg</text>
+
+  <rect x="240" y="62" width="180" height="84" rx="10" fill="#fff" stroke="#e5c3ad"/>
+  <text x="256" y="88" font-size="14" font-weight="700" fill="#4a3426">2. Steam lance</text>
+  <text x="256" y="108" font-size="12.5" fill="#6b5446">Godot lit override.cfg</text>
+  <text x="256" y="126" font-size="12.5" fill="#6b5446">→ Mod Loader chargé</text>
+
+  <rect x="452" y="62" width="180" height="84" rx="10" fill="#fff3d6" stroke="#f0d08a"/>
+  <text x="468" y="88" font-size="14" font-weight="700" fill="#5a4416">3. Le mod démarre</text>
+  <text x="468" y="108" font-size="12.5" fill="#6b5a33">et supprime aussitôt</text>
+  <text x="468" y="126" font-size="12.5" fill="#6b5a33">override.cfg</text>
+
+  <rect x="664" y="62" width="168" height="84" rx="10" fill="#e6f6ec" stroke="#9fd6b2"/>
+  <text x="680" y="88" font-size="14" font-weight="700" fill="#2f4a3a">4. Partie</text>
+  <text x="680" y="108" font-size="12.5" fill="#4d6658">avec chrono, splits,</text>
+  <text x="680" y="126" font-size="12.5" fill="#4d6658">mode course…</text>
+
+  <line x1="208" y1="104" x2="236" y2="104" stroke="#8a6a55" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="420" y1="104" x2="448" y2="104" stroke="#8a6a55" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="632" y1="104" x2="660" y2="104" stroke="#8a6a55" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- Ligne 2 : via Steam -->
+  <text x="28" y="196" font-size="16" font-weight="700" fill="#4a3426">Lancé directement depuis Steam → jeu original</text>
+
+  <rect x="28" y="214" width="392" height="84" rx="10" fill="#fff" stroke="#e5c3ad"/>
+  <text x="44" y="240" font-size="14" font-weight="700" fill="#4a3426">Pas de override.cfg</text>
+  <text x="44" y="260" font-size="12.5" fill="#6b5446">override.lanppart.cfg est ignoré par Godot sous ce nom :</text>
+  <text x="44" y="278" font-size="12.5" fill="#6b5446">ni Mod Loader, ni mod, ni fichier du jeu modifié.</text>
+
+  <line x1="420" y1="256" x2="448" y2="256" stroke="#8a6a55" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="452" y="214" width="380" height="84" rx="10" fill="#eef1ff" stroke="#b8c2ef"/>
+  <text x="468" y="240" font-size="14" font-weight="700" fill="#2f3a66">Hamsteria Demo d'origine</text>
+  <text x="468" y="260" font-size="12.5" fill="#4d5680">Sécurité : si le jeu plante avant le mod, le lanceur</text>
+  <text x="468" y="278" font-size="12.5" fill="#4d5680">retire override.cfg à sa prochaine ouverture.</text>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="400" viewBox="0 0 860 400" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a6a55"/>
+    </marker>
+  </defs>
+  <rect width="860" height="400" rx="16" fill="#fff8f0"/>
+
+  <!-- PC admin -->
+  <rect x="24" y="24" width="300" height="352" rx="14" fill="#ffe9dc" stroke="#f3b99c" stroke-width="2"/>
+  <text x="44" y="56" font-size="17" font-weight="700" fill="#4a3426">PC de l'admin</text>
+
+  <rect x="44" y="76" width="260" height="86" rx="10" fill="#fff" stroke="#e5c3ad"/>
+  <text x="60" y="102" font-size="15" font-weight="700" fill="#4a3426">server.js (Node.js)</text>
+  <text x="60" y="124" font-size="13" fill="#6b5446">Chrono officiel, ordre des CP,</text>
+  <text x="60" y="142" font-size="13" fill="#6b5446">classement, DSQ · port TCP 24680</text>
+
+  <rect x="44" y="196" width="260" height="70" rx="10" fill="#fff" stroke="#e5c3ad"/>
+  <text x="60" y="222" font-size="15" font-weight="700" fill="#4a3426">Page admin (navigateur)</text>
+  <text x="60" y="244" font-size="13" fill="#6b5446">localhost:8080 · départ, PAUSE, STOP</text>
+
+  <line x1="174" y1="196" x2="174" y2="166" stroke="#8a6a55" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="186" y="186" font-size="12" fill="#8a6a55">HTTP + SSE</text>
+
+  <rect x="44" y="290" width="260" height="66" rx="10" fill="#fff" stroke="#e5c3ad" stroke-dasharray="5 4"/>
+  <text x="60" y="316" font-size="14" font-weight="700" fill="#4a3426">L'admin peut aussi jouer</text>
+  <text x="60" y="336" font-size="13" fill="#6b5446">(F1 = test de l'arrivée)</text>
+
+  <!-- PC joueurs -->
+  <rect x="440" y="24" width="396" height="352" rx="14" fill="#e6f6ec" stroke="#9fd6b2" stroke-width="2"/>
+  <text x="460" y="56" font-size="17" font-weight="700" fill="#2f4a3a">PC de chaque joueur</text>
+
+  <rect x="460" y="76" width="356" height="62" rx="10" fill="#fff" stroke="#b9dcc6"/>
+  <text x="476" y="102" font-size="15" font-weight="700" fill="#2f4a3a">Hamsteria Lanppart3.exe</text>
+  <text x="476" y="123" font-size="13" fill="#4d6658">installe le mod, IP + pseudo, lance via Steam</text>
+
+  <line x1="638" y1="138" x2="638" y2="166" stroke="#8a6a55" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="460" y="168" width="356" height="188" rx="10" fill="#fff" stroke="#b9dcc6"/>
+  <text x="476" y="194" font-size="15" font-weight="700" fill="#2f4a3a">Hamsteria Demo (Steam)</text>
+  <rect x="476" y="208" width="324" height="36" rx="8" fill="#f1f7f3"/>
+  <text x="490" y="231" font-size="13" fill="#4d6658">Godot Mod Loader 7.0.1</text>
+  <rect x="476" y="252" width="324" height="88" rx="8" fill="#fff3d6" stroke="#f0d08a"/>
+  <text x="490" y="275" font-size="14" font-weight="700" fill="#5a4416">Mod Maxime-SpeedrunTimer</text>
+  <text x="490" y="296" font-size="13" fill="#6b5a33">chrono, temps de passage, gel du hamster,</text>
+  <text x="490" y="314" font-size="13" fill="#6b5a33">compte à rebours 5-4-3-2-1 GO !,</text>
+  <text x="490" y="332" font-size="13" fill="#6b5a33">synchro d'horloge avec le serveur</text>
+
+  <!-- liaison -->
+  <path d="M304,119 C380,119 380,296 476,296" fill="none" stroke="#8a6a55" stroke-width="2.5" marker-end="url(#a)" marker-start="url(#a)"/>
+  <rect x="338" y="186" width="92" height="44" rx="8" fill="#fff8f0"/>
+  <text x="384" y="204" font-size="12" text-anchor="middle" fill="#8a6a55">TCP, JSON</text>
+  <text x="384" y="221" font-size="12" text-anchor="middle" fill="#8a6a55">LAN ou VPN</text>
+</svg>
